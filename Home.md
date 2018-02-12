@@ -1,11 +1,11 @@
 This is my personal memo for understanding the internals of SBCL's python compiler. It may contain wrong observations. **but you know, of course anyone can edit this wiki.**
 
-http://www.cs.cmu.edu/~ram/pub/lfp.ps
-http://www.doc.gold.ac.uk/~mas01cr/papers/s32008/sbcl.pdf
-http://www.sbcl.org/sbcl-internals/
-http://keens.github.io/blog/2014/12/02/vopdeyou-bu/
-https://www.pvk.ca/Blog/2014/08/16/how-to-define-new-intrinsics-in-sbcl/
-https://pvk.ca/Blog/Lisp/hacking_SSE_intrinsics-part_1.html
-https://www.pvk.ca/Blog/2013/06/05/fresh-in-sbcl-1-dot-1-8-sse-intrinsics/
+* http://www.cs.cmu.edu/~ram/pub/lfp.ps
+* http://www.doc.gold.ac.uk/~mas01cr/papers/s32008/sbcl.pdf
+* http://www.sbcl.org/sbcl-internals/
+* http://keens.github.io/blog/2014/12/02/vopdeyou-bu/
+* https://www.pvk.ca/Blog/2014/08/16/how-to-define-new-intrinsics-in-sbcl/
+* https://pvk.ca/Blog/Lisp/hacking_SSE_intrinsics-part_1.html
+* https://www.pvk.ca/Blog/2013/06/05/fresh-in-sbcl-1-dot-1-8-sse-intrinsics/
 
 See [[compilation phases]]
