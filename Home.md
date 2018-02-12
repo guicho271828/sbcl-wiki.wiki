@@ -70,46 +70,42 @@ Original documentation [[here|defoptimizer]].
 
 Used to implement methods for deriving other types of information. Syntax is `(defoptimizer name ...)` or `(defoptimzer (name kind) ...)`. However, the first type of `defoptimizer` without `kind` is rare, only used in `vm-ir2tran.lisp`. It looks like they are some kind of hack to implement functions that happened to have the same function signatures. So, let's focus on the second type of `defoptimizer`.
 
-Documentation says `kind` is one of `DERIVE-TYPE`, `OPTIMIZER`, `LTN-ANNOTATE` and `IR2-CONVERT`. This is not true, there is no such restriction. There is no real documentation for each `kind`. However, the result of these optimization functions are stored in the corresponding slot with the same name in `fun-info`. See [[`fun-info` documentation|fun-info]].
+Documentation says `kind` is one of `DERIVE-TYPE`, `OPTIMIZER`, `LTN-ANNOTATE` and `IR2-CONVERT`. This is not true, there is no such restriction. There is no real documentation for each `kind`. However, the result of these optimization functions are stored in the corresponding slot with the same name in `fun-info`. See [[fun-info documentation|fun-info]].
 
 Following `kinds` are actually used.
 
-### `derive-type`
+* `derive-type`
 
 the optimizer function defined by `derive-type` is used to derive the return-type of a function call from the types of arguments.
 For example, the result type of `(random arg)` is equivalent to the type of `arg`, and this can be implemented by `derive-type`.
 It should be a function that returns a type specifier. 
 
-### `stack-allocate-result`
+* `stack-allocate-result`
 
 Returns a boolean, allows stack allocation if true.
 
-### `optimizer`
+* `optimizer`
 
 It allows misc optimizations, modifying the LVARs.
 Returns true if further optimizations of the call shouldn't be attempted.
 
 Example: converting `(values-list (list x y z))` into `(values x y z)`.
 Example: constant folding `coerce`.
-### `ltn-annotate`
-I have no idea what `LTN` means. SBCL contains lots of these unreadable abbreviations and it sucks.
-### `ir2-convert`
-provides special ir2 conversion for irregular functions.
-### `ir2-hook`
-### `constraint-propagate-if`
-Used only once in `compiler/typetran.lisp:(defoptimizer (%typep-wrapper constraint-propagate-if)`.
+
+* `ltn-annotate` : I have no idea what `LTN` means. SBCL contains lots of these unreadable abbreviations and it sucks.
+* `ir2-convert` provides special ir2 conversion for irregular functions.
+* `ir2-hook`
+* `constraint-propagate-if` : Used only once in `compiler/typetran.lisp:(defoptimizer (%typep-wrapper constraint-propagate-if)`.
 
 ## `define-source-transform`
 
-It provides the following informations:
-
+This is essentially the same as compiler macros. It does not investigate the arguments and unconditionally expands a function call into another form. Expander functions are stored in `(info :function :source-transform)`.
+I do not know why this mechanism still exists. It should be removed I guess.
 Original documentation [[here|define-source-transform]].
 
 ## `def-ir1-translator`
 
-It provides the following informations:
-
-Original documentation [[here|def-ir1-translator]].
+Used to implement a special form. Stores information in `(info :function :ir1-convert)`. Original documentation [[here|def-ir1-translator]].
 
 ## compilation call stack
 
