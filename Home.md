@@ -107,10 +107,20 @@ Original documentation [[here|define-source-transform]].
 
 Used to implement a special form. Stores information in `(info :function :ir1-convert)`. Original documentation [[here|def-ir1-translator]].
 
-## compilation call stack
+## LVARs
+## Combination
+## flow-based constraint propagation details
+## IR2
+## object representation
+### tags
+### widetag
+### arrays, saet
+specialized array element type
+### structures
+## VOPs
+## SCS
+## calling conventions
+
+## summary of compilation call stack
 
 Compilation runs as follows:
-
-* 
-
-## 
