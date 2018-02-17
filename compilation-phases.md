@@ -183,20 +183,20 @@ dfo-as-needed         -- what the heck is DFO
 
 ## So, what are components, blocks and nodes?
 
-SB-C::CBLOCK:   optimization is done on block-based
-SB-C:COMPONENT: single component has multiple blocks cf. (do-blocks (component) &body body)
-each component has REOPTIMIZE flag
+    SB-C::CBLOCK:   optimization is done on block-based
+    SB-C:COMPONENT: single component has multiple blocks cf. (do-blocks (component) &body body)
+                    each component has REOPTIMIZE flag
 
 curious slots in sb-c:component
-lambdas
-new-functionals
-outer-loop
++ lambdas
++ new-functionals
++ outer-loop
 
 ## ir1 control special variables affecting performance:
 
-*loop-analyze* bool --- loop analysis for register allocation. default T
-*max-optimize-iterations* integer, default 
-*reoptimize-after-type-check-max* integer, default 10
++ `*loop-analyze*` bool --- loop analysis for register allocation. default T
++ `*max-optimize-iterations*` integer, default 
++ `*reoptimize-after-type-check-max*` integer, default 10
 
 ## tracing the compiler
 
@@ -217,6 +217,7 @@ outer-loop
 
 # Irritating shorthands
 
+```lisp
 AVER: like CL:ASSERT and CL:CHECK-TYPE, but lighter-weight
 SB: storage base
 SC: storage class
@@ -253,4 +254,4 @@ SC: storage class
 ;;;     Stack: boxed object on the stack (on control stack)
 ;;;     Word: any 32bit unboxed object on nstack.
 ;;;     Double: any 64bit unboxed object on nstack.
-
+```
