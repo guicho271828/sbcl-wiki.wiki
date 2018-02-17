@@ -159,6 +159,26 @@ loop until *reoptimize-after-type-check-max*
           exit           -> ??
           set            -> ir1-optimize-set
           cast           -> ir1-optimize-cast
+
+eliminate-dead-code
+dfo-as-needed         -- what the heck is DFO
+%compile-component    -- IR2
+  gtn-analyze         -- what the heck is GTN, TN, LTN
+  ltn-analyze
+  dfo-as-needed
+  control-analyze
+  stack-analyze
+  dfo-as-needed
+  ir2-convert
+  ir2-optimize
+  delete-unreferenced-tns
+  lifetime-analyze
+  delete-no-op-vops
+  ir2-optimize-jumps
+  optimize-constant-loads
+  generate-code
+  fasl-dump-component or make-core-component
+  (setf (component-info component) :dead) --- otherwise the component is :live
 ```
 
 ## So, what are components, blocks and nodes?
