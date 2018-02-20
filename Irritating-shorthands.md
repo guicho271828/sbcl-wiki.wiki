@@ -30,7 +30,9 @@ b : to allege or assert in pleading
 ;;; representations of that value.
 ```
 
-VOPs do not thus use common lisp types. Available PTypes:
+VOPs do not thus use common lisp types.
+Primitive types are defined by `!def-primitive-type` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-NAMES*`.
+Available PTypes:
 
 ```
 (map nil #'print (alexandria:hash-table-keys SB-C::*BACKEND-PRIMITIVE-TYPE-NAMES*))
@@ -87,7 +89,7 @@ SB-VM::POSITIVE-FIXNUM
 T 
 ```
 
-There are also some aliases (`SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*`).
+There are also some aliases. Primitive types are defined by `!def-primitive-type-alias` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*` (backend.lisp) .
 
 ```lisp
 ;;; This establishes a convenient handle on primitive type unions, or
