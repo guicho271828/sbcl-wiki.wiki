@@ -1,4 +1,4 @@
-This is my personal memo for understanding the internals of SBCL's python compiler. It may contain wrong observations. **Anyone can edit/improve this wiki.** **Sorry I just noticed that Github turns "restrict editing to collaborator" flag on by default.**
+This is my personal memo for understanding the internals of SBCL's Common Lisp compiler. It may contain wrong observations. **Anyone can edit/improve this wiki.** **Sorry I just noticed that Github turns "restrict editing to collaborator" flag on by default.**
 
 Useful resources:
 
