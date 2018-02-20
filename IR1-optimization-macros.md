@@ -63,7 +63,7 @@ Following `kinds` are actually used.
 
 the optimizer function defined by `derive-type` is used to derive the return-type of a function call from the types of arguments.
 For example, the result type of `(random arg)` is equivalent to the type of `arg`, and this can be implemented by `derive-type`.
-It should be a function that returns ~~a type specifier~~ a `CTYPE` object. `CTYPE` object can be constructed from a type specifier using `sb-kernel:specifier-type`.
+It should be a function that returns ~~a type specifier~~ a `CTYPE` object. `CTYPE` object can be constructed from a type specifier using `sb-kernel:specifier-type`. [[CTYPE documentation|CTYPE]]
 
 * `stack-allocate-result`
 
