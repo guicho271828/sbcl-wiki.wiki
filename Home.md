@@ -28,11 +28,6 @@ TODO:
 + Combination
 + flow-based constraint propagation details
 + IR2
-+ object representation
-+ tags
-+ widetag
-+ arrays, saet -- specialized array element type
-+ structures
 + VOPs
 + SCS
 + calling conventions
