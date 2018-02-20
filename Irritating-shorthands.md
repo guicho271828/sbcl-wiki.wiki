@@ -111,7 +111,7 @@ SB-VM::POSITIVE-FIXNUM
 T 
 ```
 
-There are also some aliases. Primitive types are defined by `!def-primitive-type-alias` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*` (backend.lisp) .
+There are also some aliases. They are defined by `!def-primitive-type-alias` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*` (backend.lisp) .
 
 ```lisp
 ;;; This establishes a convenient handle on primitive type unions, or
