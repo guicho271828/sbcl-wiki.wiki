@@ -1,5 +1,9 @@
 Some abbreviations are noted in the [TLA file in the SBCL repository](https://github.com/sbcl/sbcl/blob/master/TLA). Others are not.
 
+## SAET : Specialized Array Element Type
+## LTV : load-time-value in common lisp
+## XC : Cross Compilation
+
 ## From the TLA file
 
 ```
@@ -40,8 +44,6 @@ a : to verify or prove to be true in pleading a cause
 b : to allege or assert in pleading
 ```
 
-## SAET : Specialized Array Element Type
-## LTV : load-time-value in common lisp
 ## PType : PRIMITIVE-TYPEs
 
 ```lisp
