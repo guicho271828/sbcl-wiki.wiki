@@ -5,6 +5,7 @@ Useful resources:
 + [[IR1 optimization macros]]
 + [[Irritating shorthands]]
 + [[compilation phases]]
++ [[Object representation immediate, objects, arrays]]
 
 cf.
 
