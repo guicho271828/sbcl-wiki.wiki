@@ -21,7 +21,6 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 + LTV : load-time-value in common lisp
 + XC : Cross Compilation
 + PCL : Portable implementation of CLOS
-+ DFO : Depth First Order
 
 ## AVER
 
@@ -55,6 +54,7 @@ b : to allege or assert in pleading
 
 VOPs do not thus use common lisp types.
 Primitive types are defined by `!def-primitive-type` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-NAMES*`.
+
 Available PTypes:
 
 ```
@@ -110,6 +110,44 @@ SB-VM::UNSIGNED-BYTE-64
 SB-VM::UNSIGNED-BYTE-63 
 SB-VM::POSITIVE-FIXNUM 
 T 
+```
+
+
+Objects of a certain primitive type can be stored only in the particular SCs specified in `!def-primitive-type`.
+Corresponding CSs: (`generic/primtype.lisp`)
+
+```
+|Ptype                      |SC                                        |
+|:-------------------------:|:----------------------------------------:|
+|t                          |(descriptor-reg)                          |
+|positive-fixnum            |(any-reg signed-reg unsigned-reg)         |
+|unsigned-byte-31           |(signed-reg unsigned-reg descriptor-reg)  |
+|unsigned-byte-32           |(unsigned-reg descriptor-reg)             |
+|unsigned-byte-63           |(signed-reg unsigned-reg descriptor-reg)  |
+|unsigned-byte-64           |(unsigned-reg descriptor-reg)             |
+|fixnum                     |(any-reg signed-reg)                      |
+|signed-byte-32             |(signed-reg descriptor-reg)               |
+|signed-byte-64             |(signed-reg descriptor-reg)               |
+|character                  |(character-reg any-reg)                   |
+|function                   |(descriptor-reg)                          |
+|list                       |(descriptor-reg)                          |
+|instance                   |(descriptor-reg)                          |
+|funcallable-instance       |(descriptor-reg)                          |
+|bignum                     |(descriptor-reg)                          |
+|ratio                      |(descriptor-reg)                          |
+|complex                    |(descriptor-reg)                          |
+|single-float               |(single-reg descriptor-reg)               |
+|double-float               |(double-reg descriptor-reg)               |
+|complex-single-float       |(complex-single-reg descriptor-reg)       |
+|complex-double-float       |(complex-double-reg descriptor-reg)       |
+|simd-pack-single           |(single-sse-reg descriptor-reg)           |
+|simd-pack-double           |(double-sse-reg descriptor-reg)           |
+|simd-pack-int              |(int-sse-reg descriptor-reg)              |
+|system-area-pointer        |(sap-reg descriptor-reg)                  |
+|weak-pointer               |(descriptor-reg)                          |
+|catch-block                |(catch-block)                             |
+|unwind-block               |(unwind-block)                            |
+|all array primitive types  |(descriptor-reg)                          |
 ```
 
 There are also some aliases. They are defined by `!def-primitive-type-alias` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*` (backend.lisp) .
@@ -236,7 +274,7 @@ SB-VM::FP-SINGLE-ZERO
 SB-KERNEL:CONSTANT 
 ```
 
-## TN : Temporary Name
+## RN : Temporary Name
 
 TNs are compiler-internal names that eventually get packed into registers or stack locations.
 
@@ -281,13 +319,3 @@ From gtn.lisp:
 ;;;; the calling conventions and passing locations used in function
 ;;;; calls.
 ```
-
-## DFO : Depth first order
-
-dfo-as-needed calls find-dfo which:
-
-    ;;; Find the DFO for a component, deleting any unreached blocks and
-    ;;; merging any other components we reach. We repeatedly iterate over
-    ;;; the entry points, since new ones may show up during the walk.
-
-May be related to ['The Python Compiler for CMU Common Lisp'](http://www.cs.cmu.edu/%7Eram/pub/lfp.ps)s 'Find components'
