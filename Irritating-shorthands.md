@@ -18,6 +18,8 @@ a : to verify or prove to be true in pleading a cause
 b : to allege or assert in pleading
 ```
 
+## SAET : Specialized Array Element Type
+
 ## PType : PRIMITIVE-TYPEs
 
 ```lisp
@@ -102,6 +104,29 @@ There are also some aliases (`SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*`).
 
 
 ## TN : 
+
+From tn.lisp: Nothing! 
+
+## LTN :  
+
+From ltn.lisp : 
+
+```lisp
+;;;; This file contains the LTN pass in the compiler. LTN allocates
+;;;; expression evaluation TNs, makes nearly all the implementation
+;;;; policy decisions, and also does a few other miscellaneous things.
+```
+
+## GTN : 
+
+From gtn.lisp:
+
+```lisp
+;;;; This file contains the GTN pass in the compiler. GTN allocates
+;;;; the TNs that hold the values of lexical variables and determines
+;;;; the calling conventions and passing locations used in function
+;;;; calls.
+```
 
 ## SB : storage base
 
