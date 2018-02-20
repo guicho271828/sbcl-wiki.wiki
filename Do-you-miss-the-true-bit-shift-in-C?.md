@@ -8,9 +8,9 @@
 
 (in-package "SB-VM")
 
-(define-vop (strips.lib::<<64)
+(define-vop (cl-user::<<64)
   (:policy :fast-safe)
-  (:translate strips.lib::<<64)
+  (:translate cl-user::<<64)
   (:args (int :scs (unsigned-reg) :target result)
          (shift :scs (unsigned-reg) :target ecx))
   (:arg-types unsigned-num unsigned-num)
