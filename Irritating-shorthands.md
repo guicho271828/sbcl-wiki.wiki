@@ -21,6 +21,7 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 + LTV : load-time-value in common lisp
 + XC : Cross Compilation
 + PCL : Portable implementation of CLOS
++ DFO : Depth First Order
 
 ## AVER
 
@@ -280,3 +281,13 @@ From gtn.lisp:
 ;;;; the calling conventions and passing locations used in function
 ;;;; calls.
 ```
+
+## DFO : Depth first order
+
+dfo-as-needed calls find-dfo which:
+
+    ;;; Find the DFO for a component, deleting any unreached blocks and
+    ;;; merging any other components we reach. We repeatedly iterate over
+    ;;; the entry points, since new ones may show up during the walk.
+
+May be related to ['The Python Compiler for CMU Common Lisp'](http://www.cs.cmu.edu/%7Eram/pub/lfp.ps)s 'Find components'
