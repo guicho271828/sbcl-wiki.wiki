@@ -1,5 +1,12 @@
 This is my personal memo for understanding the internals of SBCL's python compiler. It may contain wrong observations. **but you know, of course anyone can edit this wiki.**
 
+Useful resources:
+
+[[compilation phases]]
+[[Irritating shorthands]]
+
+cf.
+
 * http://www.cs.cmu.edu/~ram/pub/lfp.ps
 * http://www.doc.gold.ac.uk/~mas01cr/papers/s32008/sbcl.pdf
 * http://www.sbcl.org/sbcl-internals/
@@ -22,5 +29,3 @@ TODO:
 + VOPs
 + SCS
 + calling conventions
-
-See [[compilation phases]]
