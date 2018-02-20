@@ -1,28 +1,27 @@
 Some abbreviations are noted in the [TLA file in the SBCL repository](https://github.com/sbcl/sbcl/blob/master/TLA). Others are not.
 
-## SAET : Specialized Array Element Type
-## LTV : load-time-value in common lisp
-## XC : Cross Compilation
 
-## From the TLA file
+## Simple abbreviations
 
-```
-	ARG	argument
-        DX	dynamic-extent
-	FUN	function
-	GC	garbage collect(ion)
-	N	new: number, as in e.g. N-PASSES or N-WORD-BITS
-		old: conventional prefix for temporary variables used to
-			implement evaluate-only-once semantics in macros
-        NLE     non-local entry
-	NLX	non-local exit (in compiler IR2)
-	SB	storage base (in compiler IR2)
-	SC	storage class (in compiler IR2)
-	TN	temporary name (?) (in compiler IR2)
-	VAR	variable (in the lisp entity "noun" sense, not in the 
-			adjectival sense)
-	XEP	external entry point
-```
++ ARG :: argument
++ DX ::  dynamic-extent
++ FUN :: function
++ GC ::  garbage collect(ion)
++ N ::
+  + new: number, as in e.g. N-PASSES or N-WORD-BITS
+  + old: conventional prefix for temporary variables used to implement evaluate-only-once semantics in macros
++ NLE :: non-local entry
++ NLX :: non-local exit (in compiler IR2)
++ SB ::  storage base (in compiler IR2)
++ SC ::  storage class (in compiler IR2)
++ TN ::  temporary name (?) (in compiler IR2)
++ VAR :: variable (in the lisp entity "noun" sense, not in the adjectival sense)
++ XEP :: external entry point
++ SAET :: Specialized Array Element Type
++ LTV :: load-time-value in common lisp
++ XC :: Cross Compilation
++ PCL :: Portable implementation of CLOS
+
 
 ## AVER
 
