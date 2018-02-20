@@ -85,6 +85,22 @@ SB-VM::POSITIVE-FIXNUM
 T 
 ```
 
+There are also some aliases (`SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*`).
+
+```lisp
+;;; This establishes a convenient handle on primitive type unions, or
+;;; whatever. These names can only be used as the :ARG-TYPES or
+;;; :RESULT-TYPES for VOPs and can map to anything else that can be
+;;; used as :ARG-TYPES or :RESULT-TYPES (e.g. :OR, :CONSTANT).
+```
+
++ `SIMD-PACK` : `(:OR SIMD-PACK-SINGLE SIMD-PACK-DOUBLE SIMD-PACK-INT)`
++ `UNTAGGED-NUM` : `(:OR FIXNUM POSITIVE-FIXNUM SIGNED-BYTE-64 UNSIGNED-BYTE-63 UNSIGNED-BYTE-64)`
++ `SIGNED-NUM` : `(:OR SIGNED-BYTE-64 FIXNUM UNSIGNED-BYTE-63 POSITIVE-FIXNUM)`
++ `UNSIGNED-NUM` : `(:OR UNSIGNED-BYTE-64 UNSIGNED-BYTE-63 POSITIVE-FIXNUM)`
++ `TAGGED-NUM` : `(:OR POSITIVE-FIXNUM FIXNUM)`
+
+
 ## TN : 
 
 ## SB : storage base
