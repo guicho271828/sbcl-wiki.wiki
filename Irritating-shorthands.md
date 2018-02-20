@@ -3,25 +3,24 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 
 ## Simple abbreviations
 
-+ ARG :: argument
-+ DX ::  dynamic-extent
-+ FUN :: function
-+ GC ::  garbage collect(ion)
-+ N ::
-  + new: number, as in e.g. N-PASSES or N-WORD-BITS
-  + old: conventional prefix for temporary variables used to implement evaluate-only-once semantics in macros
-+ NLE :: non-local entry
-+ NLX :: non-local exit (in compiler IR2)
-+ SB ::  storage base (in compiler IR2)
-+ SC ::  storage class (in compiler IR2)
-+ TN ::  temporary name (?) (in compiler IR2)
-+ VAR :: variable (in the lisp entity "noun" sense, not in the adjectival sense)
-+ XEP :: external entry point
-+ SAET :: Specialized Array Element Type
-+ LTV :: load-time-value in common lisp
-+ XC :: Cross Compilation
-+ PCL :: Portable implementation of CLOS
-
++ ARG : argument
++ DX :  dynamic-extent
++ FUN : function
++ GC :  garbage collect(ion)
++ N 
+  + new convension : number, as in e.g. N-PASSES or N-WORD-BITS
+  + old convension : conventional prefix for temporary variables used to implement evaluate-only-once semantics in macros
++ NLE : non-local entry
++ NLX : non-local exit (in compiler IR2)
++ SB :  storage base (in compiler IR2)
++ SC :  storage class (in compiler IR2)
++ TN :  temporary name (?) (in compiler IR2)
++ VAR : variable (in the lisp entity "noun" sense, not in the adjectival sense)
++ XEP : external entry point
++ SAET : Specialized Array Element Type
++ LTV : load-time-value in common lisp
++ XC : Cross Compilation
++ PCL : Portable implementation of CLOS
 
 ## AVER
 
@@ -129,13 +128,14 @@ There are also some aliases. Primitive types are defined by `!def-primitive-type
 
 
 ## SB : storage base
-
-From the source code: *A Storage Base represents a physical storage resource such as a
-register set or stack frame. Storage bases for non-global
-resources such as the stack are relativized by the environment
-that the TN is allocated in. Packing conflict information is kept
-in the storage base, but non-packed storage resources such as
-closure environments also have storage bases.*
+```lisp
+;;; A Storage Base represents a physical storage resource such as a
+;;; register set or stack frame. Storage bases for non-global
+;;; resources such as the stack are relativized by the environment
+;;; that the TN is allocated in. Packing conflict information is kept
+;;; in the storage base, but non-packed storage resources such as
+;;; closure environments also have storage bases.
+```
 
 Some storage bases:
 
@@ -158,14 +158,16 @@ The actual meta-data of storage bases are stored in `SB-C:*BACKEND-SBS*` in `bac
 
 ## SC : storage class
 
-From the source code: *A storage class is a potentially arbitrary set of the elements in
-a storage base. Although conceptually there may be a hierarchy of
-storage classes such as "all registers", "boxed registers", "boxed
-scratch registers", this doesn't exist at the implementation
-level. Such things can be done by specifying storage classes whose
-locations overlap. A TN shouldn't have lots of overlapping SC's as
-legal SC's, since time would be wasted repeatedly attempting to
-pack in the same locations.*
+```lisp
+;;; A storage class is a potentially arbitrary set of the elements in
+;;; a storage base. Although conceptually there may be a hierarchy of
+;;; storage classes such as "all registers", "boxed registers", "boxed
+;;; scratch registers", this doesn't exist at the implementation
+;;; level. Such things can be done by specifying storage classes whose
+;;; locations overlap. A TN shouldn't have lots of overlapping SC's as
+;;; legal SC's, since time would be wasted repeatedly attempting to
+;;; pack in the same locations.
+```
 
 Some SCs:
 
