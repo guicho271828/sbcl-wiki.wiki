@@ -1,4 +1,4 @@
-This is my personal memo for understanding the internals of SBCL's python compiler. It may contain wrong observations. **but you know, of course anyone can edit this wiki.**
+This is my personal memo for understanding the internals of SBCL's python compiler. It may contain wrong observations. **Anyone can edit/improve this wiki.**
 
 Useful resources:
 
