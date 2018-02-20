@@ -235,7 +235,7 @@ SB-VM::FP-SINGLE-ZERO
 SB-KERNEL:CONSTANT 
 ```
 
-## RN : Temporary Name
+## TN : Temporary Name
 
 TNs are compiler-internal names that eventually get packed into registers or stack locations.
 
