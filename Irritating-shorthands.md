@@ -116,7 +116,6 @@ T
 Objects of a certain primitive type can be stored only in the particular SCs specified in `!def-primitive-type`.
 Corresponding CSs: (`generic/primtype.lisp`)
 
-```
 |Ptype                      |SC                                        |
 |:-------------------------:|:----------------------------------------:|
 |t                          |(descriptor-reg)                          |
@@ -148,7 +147,6 @@ Corresponding CSs: (`generic/primtype.lisp`)
 |catch-block                |(catch-block)                             |
 |unwind-block               |(unwind-block)                            |
 |all array primitive types  |(descriptor-reg)                          |
-```
 
 There are also some aliases. They are defined by `!def-primitive-type-alias` macro (meta-vmdef.lisp) and stored in `SB-C::*BACKEND-PRIMITIVE-TYPE-ALIASES*` (backend.lisp) .
 
