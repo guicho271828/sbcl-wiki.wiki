@@ -161,9 +161,13 @@ complex-array-widetag                     ;  F2   FD  EA   F5
 
 `simple-array-unsigned-byte-2` etc. are built-in classes for specialized array types.
 They are specialized to pack elements as dense as possible, for example `simple-array-unsigned-byte-2`
-consumes 2 bits for each index.
+consumes 2 bits for each index. Accessors are optimized for each SAET, including `replace`, `fill` etc.
 
-However, SBCL has weird specialized types such as `simple-array-unsigned-byte-7` or `simple-array-nil`.
+For some SAETs whose element size is below the word size, such as simple-bit-array or `simple-array-unsigned-byte-2`, operations like `replace`, `fill` etc are performed word-wise. Bitvector operations like `bit-and` etc. are also performed word-wise.
+
+There is a very convenient internal function `(%sb-kernel:vector-raw-bits array index)` with which you can load/store a particular 64bit word by a word offset.
+
+SBCL has weird specialized types such as `simple-array-unsigned-byte-7` or `simple-array-nil`.
 Its background is noted somewhere (I lost the link I obtained from #sbcl maintainers, sorry),
 but it is directly related to the type upgrading rule in ANSI spec.
 
