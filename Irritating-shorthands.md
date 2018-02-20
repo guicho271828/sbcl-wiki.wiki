@@ -126,11 +126,6 @@ There are also some aliases. Primitive types are defined by `!def-primitive-type
 + `UNSIGNED-NUM` : `(:OR UNSIGNED-BYTE-64 UNSIGNED-BYTE-63 POSITIVE-FIXNUM)`
 + `TAGGED-NUM` : `(:OR POSITIVE-FIXNUM FIXNUM)`
 
-
-## TN : 
-
-From tn.lisp: Nothing! 
-
 ## LTN :  
 
 From ltn.lisp : 
