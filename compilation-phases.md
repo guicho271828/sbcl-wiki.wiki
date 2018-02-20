@@ -1,0 +1,73 @@
+
+## summary of compilation call stack
+
+target-main.lisp/
+
+```
+common-lisp:compile
+sb-c:compile-in-lexenv
+sb-c::actually-compile
+```
+main.lisp/
+
+```lisp
+sb-c::%compile
+sb-c::make-functional-from-toplevel-lambda --- returns a COMPONENT from a lambda expression
+  sb-c::ir1-convert-lambda
+    binds *current-component* here to an empty component
+    sb-c::make-lambda-vars
+    sb-c::process-decls
+    sb-c::ir1-convert-hairy-lambda
+    or sb-c::ir1-convert-lambda-body --- these things push blocks into *current-component*
+
+sb-c::locall-analyze-clambdas-until-done *current-component*
+sb-c::compile-component *current-component*
+sb-c::ir1-phases
+loop until *reoptimize-after-type-check-max*
+  sb-c::ir1-optimize-until-done
+  loop until *max-optimize-iterations*
+    sb-c::ir1-optimize component
+    loop for each block in the component:
+      sb-c::ir1-optimize-block block
+      loop for node in the block:
+        dispatch for each node type:
+          ref            -> nil
+          combination    -> ir1-optimize-combination
+          cif            -> ir1-optimize-if
+          creturn        -> ir1-optimize-return
+          mv-combination -> ir1-optimize-mv-combination
+          exit           -> ??
+          set            -> ir1-optimize-set
+          cast           -> ir1-optimize-cast
+
+eliminate-dead-code
+dfo-as-needed         -- what the heck is DFO
+%compile-component    -- IR2
+  gtn-analyze         -- what the heck is GTN, TN, LTN
+  ltn-analyze
+  dfo-as-needed
+  control-analyze
+  stack-analyze
+  dfo-as-needed
+  ir2-convert
+  ir2-optimize
+  delete-unreferenced-tns
+  lifetime-analyze
+  delete-no-op-vops
+  ir2-optimize-jumps
+  optimize-constant-loads
+  generate-code
+  fasl-dump-component or make-core-component
+  (setf (component-info component) :dead) --- otherwise the component is :live
+```
+
+## So, what are components, blocks and nodes?
+
+    SB-C::CBLOCK:   optimization is done on block-based
+    SB-C:COMPONENT: single component has multiple blocks cf. (do-blocks (component) &body body)
+                    each component has REOPTIMIZE flag
+
+curious slots in sb-c:component
++ lambdas
++ new-functionals
++ outer-loop
