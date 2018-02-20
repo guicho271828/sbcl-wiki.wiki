@@ -1,4 +1,4 @@
-Still lots of speculations here. Also, I only talks about 64 bit systems.
+Still lots of speculations here. Also, I only talk about 64 bit systems.
 
 ## Overview
 
