@@ -156,3 +156,16 @@ complex-bit-vector-widetag                ;  EA   F5  E2   ED
 complex-vector-widetag                    ;  EE   F9  E6   F1
 complex-array-widetag                     ;  F2   FD  EA   F5
 ```
+
+## SAET : Specialized Array Element Type
+
+`simple-array-unsigned-byte-2` etc. are built-in classes for specialized array types.
+They are specialized to pack elements as dense as possible, for example `simple-array-unsigned-byte-2`
+consumes 2 bits for each index.
+
+However, SBCL has weird specialized types such as `simple-array-unsigned-byte-7` or `simple-array-nil`.
+Its background is noted somewhere (I lost the link I obtained from #sbcl maintainers, sorry),
+but it is directly related to the type upgrading rule in ANSI spec.
+
+In a nutshell, type upgrading requires that, if you have two types that has a common supertype and implement specialized arrays for those two types, then you also have to implement specialized arrays for the **most common** supertype of the two types.
+Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI requires you to also implement SAET for `(unsigned-byte 7)` which is the most common supertype of both. Same weird things happen to `simple-array-nil` which can store nothing.
