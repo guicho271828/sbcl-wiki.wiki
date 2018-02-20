@@ -35,7 +35,7 @@ SBCL does not optimize the object size using the slot types. It follows a seemin
 (defstruct ub4s-4 (s1 0 :type (unsigned-byte 4)) .. (s4 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words
 ```
 
-I used to thing that these runtime tags are stored in the unused 16 bits of a pointer, but it does not seem the case.
+I used to think that widetags are stored in the unused 16 bits of a pointer, but it does not seem the case.
 For a context, x86_64 systems only uses 48 bit address space because there are no such physical memory hardware that requires 64 bits anyways. So the remaining 16 bits can store anything.
 
 ## lowtags
