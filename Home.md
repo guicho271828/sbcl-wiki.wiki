@@ -2,8 +2,9 @@ This is my personal memo for understanding the internals of SBCL's python compil
 
 Useful resources:
 
-+ [[compilation phases]]
++ [[IR1 optimization macros]]
 + [[Irritating shorthands]]
++ [[compilation phases]]
 
 cf.
 
