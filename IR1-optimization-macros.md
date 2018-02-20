@@ -43,7 +43,9 @@ Original documentation [[here|defknown]].
 
 `deftransform` can be seen as an implementation-specific, internal version of `define-compiler-macro` dispatched by the inferred argument types. For example, if the type of an argument of a call to `copy-seq` is known to be a `vector` in compile time, and if there is a `deftransform` specialized with `vector` with a loop-based, specialized version of the function, then the call can be replaced with the transformation result.
 
-**implementation**: Roughly, the transformer function is similar to a macro expansion function. These functions are stored in the `transforms` slot in `fun-info`.
+These functions are stored in the `transforms` slot in `fun-info`.
+
+You may attach a docstring to `deftransform`. When the optimization policy is high, the compiler uses this docstring as a note when the transform was failed due to the type requirement.
 
 Original documentation [[here|deftransform]].
 
