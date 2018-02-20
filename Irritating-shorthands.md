@@ -19,7 +19,7 @@ b : to allege or assert in pleading
 ```
 
 ## SAET : Specialized Array Element Type
-
+## LTV : load-time-value in common lisp
 ## PType : PRIMITIVE-TYPEs
 
 ```lisp
