@@ -235,6 +235,13 @@ SB-VM::FP-SINGLE-ZERO
 SB-KERNEL:CONSTANT 
 ```
 
+## RN : Temporary Name
+
+TNs are compiler-internal names that eventually get packed into registers or stack locations.
+
+Be aware that most things aren't the thing itself but a pointer to the thing. So you don't put an array in a TN, but you do put the tagged lispobj/pointer to the array in a TN.
+
+The assumption that TN stands for 'temporary name' is taken from ['The Python Compiler for CMU Common Lisp'](http://www.cs.cmu.edu/%7Eram/pub/lfp.ps)
 
 ## LTN : local TN ?
 
