@@ -61,6 +61,12 @@ dfo-as-needed         -- what the heck is DFO
   (setf (component-info component) :dead) --- otherwise the component is :live
 ```
 
+## ir1 control special variables affecting performance:
+
++ `*loop-analyze*` bool --- loop analysis for register allocation. default T
++ `*max-optimize-iterations*` integer, default 3
++ `*reoptimize-after-type-check-max*` integer, default 10
+
 ## So, what are components, blocks and nodes?
 
     SB-C::CBLOCK:   optimization is done on block-based
