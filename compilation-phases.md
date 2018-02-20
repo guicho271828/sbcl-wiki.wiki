@@ -41,7 +41,7 @@ loop until *reoptimize-after-type-check-max*
           cast           -> ir1-optimize-cast
 
 eliminate-dead-code
-dfo-as-needed         -- what the heck is DFO
+dfo-as-needed         -- DFO = Depth first order
 %compile-component    -- IR2
   gtn-analyze         -- what the heck is GTN, TN, LTN
   ltn-analyze
