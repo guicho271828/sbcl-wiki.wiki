@@ -1,3 +1,25 @@
+Some abbreviations are noted in the [TLA file in the SBCL repository](https://github.com/sbcl/sbcl/blob/master/TLA). Others are not.
+
+## From the TLA file
+
+```
+	ARG	argument
+        DX	dynamic-extent
+	FUN	function
+	GC	garbage collect(ion)
+	N	new: number, as in e.g. N-PASSES or N-WORD-BITS
+		old: conventional prefix for temporary variables used to
+			implement evaluate-only-once semantics in macros
+        NLE     non-local entry
+	NLX	non-local exit (in compiler IR2)
+	SB	storage base (in compiler IR2)
+	SC	storage class (in compiler IR2)
+	TN	temporary name (?) (in compiler IR2)
+	VAR	variable (in the lisp entity "noun" sense, not in the 
+			adjectival sense)
+	XEP	external entry point
+```
+
 ## AVER
 
 `SB-INT:AVER` is a macro like CL:ASSERT and CL:CHECK-TYPE, but "lighter-weight". However, it is "lighter" only in terms of code size.
