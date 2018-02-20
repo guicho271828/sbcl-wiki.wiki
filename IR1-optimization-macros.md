@@ -91,9 +91,3 @@ Original documentation [[here|define-source-transform]].
 ## `def-ir1-translator`
 
 Used to implement a special form. Stores information in `(info :function :ir1-convert)`. Original documentation [[here|def-ir1-translator]].
-
-## ir1 control special variables affecting performance:
-
-+ `*loop-analyze*` bool --- loop analysis for register allocation. default T
-+ `*max-optimize-iterations*` integer, default 3
-+ `*reoptimize-after-type-check-max*` integer, default 10
