@@ -8,4 +8,19 @@ This is my personal memo for understanding the internals of SBCL's python compil
 * https://pvk.ca/Blog/Lisp/hacking_SSE_intrinsics-part_1.html
 * https://www.pvk.ca/Blog/2013/06/05/fresh-in-sbcl-1-dot-1-8-sse-intrinsics/
 
+TODO:
+
++ LVARs
++ Combination
++ flow-based constraint propagation details
++ IR2
++ object representation
++ tags
++ widetag
++ arrays, saet -- specialized array element type
++ structures
++ VOPs
++ SCS
++ calling conventions
+
 See [[compilation phases]]
