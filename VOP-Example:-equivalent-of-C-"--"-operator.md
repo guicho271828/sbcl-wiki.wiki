@@ -1,3 +1,8 @@
+Do you miss the true bit shift in C?
+`(ash 1 64)` always conses a bignum instead of discarding the highest bit.
+`(mask-field (byte 64 0) (ash 1 64))` is inefficient.
+
+Let's implement it ourselves!
 
 ```lisp
 (sb-c:defknown <<64 ((unsigned-byte 64) (mod 64)) (unsigned-byte 64)
