@@ -6,7 +6,8 @@ Useful resources:
 + [[Irritating shorthands]]
 + [[compilation phases]]
 + [[Object representation (immediate, objects, arrays)]]
-+ [[Do you miss the true bit shift in C? Let's implement it.]]
++ [[VOP Example: equivalent of C's ＜＜ operator]]
++ [[VOP Example: SSE-ADD]]
 
 cf.
 
