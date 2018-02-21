@@ -41,14 +41,14 @@ loop until *reoptimize-after-type-check-max*
           cast           -> ir1-optimize-cast
 
 eliminate-dead-code
-dfo-as-needed         -- DFO = Depth first order
+dfo-as-needed         -- DFO = Depth first order --- reachability analysis
 %compile-component    -- IR2
-  gtn-analyze         -- what the heck is GTN, TN, LTN
-  ltn-analyze
-  dfo-as-needed
+  gtn-analyze         -- Global TN
+  ltn-analyze         -- Local TN
+  dfo-as-needed       -- reachability analysis again
   control-analyze
   stack-analyze
-  dfo-as-needed
+  dfo-as-needed       -- reachability analysis again -- presumably marking the reachable TNs
   ir2-convert
   ir2-optimize
   delete-unreferenced-tns
