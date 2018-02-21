@@ -6,6 +6,9 @@
      sb-c::movable)
   :overwrite-fndb-silently t)
 
+(sb-c:deftransform <<64 ((int shift) (* (eql 0)) *)
+  'int)
+
 (in-package "SB-VM")
 
 (define-vop (cl-user::<<64)
