@@ -4,24 +4,24 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 ## Simple abbreviations
 
 + ARG : argument
++ DFO : Depth First Order
 + DX :  dynamic-extent
 + FUN : function
 + GC :  garbage collect(ion)
++ LTV : load-time-value in common lisp
 + N 
   + new convension : number, as in e.g. N-PASSES or N-WORD-BITS
   + old convension : conventional prefix for temporary variables used to implement evaluate-only-once semantics in macros
 + NLE : non-local entry
 + NLX : non-local exit (in compiler IR2)
++ PCL : Portable implementation of CLOS
++ SAET : Specialized Array Element Type
 + SB :  storage base (in compiler IR2)
 + SC :  storage class (in compiler IR2)
 + TN :  temporary name (?) (in compiler IR2)
 + VAR : variable (in the lisp entity "noun" sense, not in the adjectival sense)
-+ XEP : external entry point
-+ SAET : Specialized Array Element Type
-+ LTV : load-time-value in common lisp
 + XC : Cross Compilation
-+ PCL : Portable implementation of CLOS
-+ DFO : Depth First Order
++ XEP : external entry point
 
 ## AVER
 
