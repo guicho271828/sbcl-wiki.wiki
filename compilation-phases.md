@@ -82,45 +82,49 @@ curious slots in sb-c:component
 
 ## IR1 annotations used for IR2 conversion
 
-;;; BLOCK-INFO
-;;;    Holds the IR2-BLOCK structure. If there are overflow blocks,
-;;;    then this points to the first IR2-BLOCK. The BLOCK-INFO of the
-;;;    dummy component head and tail are dummy IR2 blocks that begin
-;;;    and end the emission order thread.
-;;;
-;;; COMPONENT-INFO
-;;;    Holds the IR2-COMPONENT structure.
-;;;
-;;; LVAR-INFO
-;;;    Holds the IR2-LVAR structure. LVARs whose values aren't used
-;;;    won't have any. XXX
-;;;
-;;; CLEANUP-INFO
-;;;    If non-null, then a TN in which the affected dynamic
-;;;    environment pointer should be saved after the binding is
-;;;    instantiated.
-;;;
-;;; PHYSENV-INFO
-;;;    Holds the IR2-PHYSENV structure.
-;;;
-;;; TAIL-SET-INFO
-;;;    Holds the RETURN-INFO structure.
-;;;
-;;; NLX-INFO-INFO
-;;;    Holds the IR2-NLX-INFO structure.
-;;;
-;;; LEAF-INFO
-;;;    If a non-set lexical variable, the TN that holds the value in
-;;;    the home environment. If a constant, then the corresponding
-;;;    constant TN. If an XEP lambda, then the corresponding
-;;;    Entry-Info structure.
-;;;
-;;; BASIC-COMBINATION-INFO
-;;;    The template chosen by LTN, or
-;;;     :FULL if this is definitely a full call.
-;;;     :FUNNY if this is an oddball thing with IR2-convert.
-;;;     :LOCAL if this is a local call.
-;;;
-;;; NODE-TAIL-P
-;;;    After LTN analysis, this is true only in combination nodes that are
-;;;    truly tail recursive.
+> BLOCK-INFO
+>    Holds the IR2-BLOCK structure. If there are overflow blocks,
+>    then this points to the first IR2-BLOCK. The BLOCK-INFO of the
+>    dummy component head and tail are dummy IR2 blocks that begin
+>    and end the emission order thread.
+> 
+> COMPONENT-INFO
+>    Holds the IR2-COMPONENT structure.
+> 
+> LVAR-INFO
+>    Holds the IR2-LVAR structure. LVARs whose values aren't used
+>    won't have any. XXX
+> 
+> CLEANUP-INFO
+>    If non-null, then a TN in which the affected dynamic
+>    environment pointer should be saved after the binding is
+>    instantiated.
+> 
+> PHYSENV-INFO
+>    Holds the IR2-PHYSENV structure.
+> 
+> TAIL-SET-INFO
+>    Holds the RETURN-INFO structure.
+> 
+> NLX-INFO-INFO
+>    Holds the IR2-NLX-INFO structure.
+> 
+> LEAF-INFO
+>    If a non-set lexical variable, the TN that holds the value in
+>    the home environment. If a constant, then the corresponding
+>    constant TN. If an XEP lambda, then the corresponding
+>    Entry-Info structure.
+> 
+> BASIC-COMBINATION-INFO
+>    The template chosen by LTN, or
+> 	:FULL if this is definitely a full call.
+> 	:FUNNY if this is an oddball thing with IR2-convert.
+> 	:LOCAL if this is a local call.
+> 
+> NODE-TAIL-P
+>    After LTN analysis, this is true only in combination nodes that are
+>    truly tail recursive.
+
+An IR2-BLOCK holds information about a block that is used during
+and after IR2 conversion. It is stored in the BLOCK-INFO slot for
+the associated block.
