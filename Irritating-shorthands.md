@@ -9,7 +9,7 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 + FUN : function
 + GC :  garbage collect(ion)
 + LTV : load-time-value in common lisp
-+ LVar : Linear Variable
++ LVAR : Linear Variable
 + N 
   + new convension : number, as in e.g. N-PASSES or N-WORD-BITS
   + old convension : conventional prefix for temporary variables used to implement evaluate-only-once semantics in macros
