@@ -69,7 +69,7 @@ dfo-as-needed         -- DFO = Depth first order --- reachability analysis
 
 ## So, what are components, blocks and nodes?
 
-    SB-C::CBLOCK:   optimization is done on block-based
+    SB-C::CBLOCK:   optimization is done on block-based. The CBLOCK structure represents a basic block.
     SB-C:COMPONENT: single component has multiple blocks cf. (do-blocks (component) &body body)
                     each component has REOPTIMIZE flag
 
@@ -77,3 +77,5 @@ curious slots in sb-c:component
 + lambdas
 + new-functionals
 + outer-loop
+
+cblock's info slot can hold an instance of `block-annotation`. An example of a `block-annotation` the `ir2-block`, these contain information about a block that is used during and after IR2 conversion.
