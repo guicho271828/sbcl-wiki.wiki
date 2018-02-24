@@ -220,7 +220,8 @@ Example1:
                                                   ; which is not 32 = 4*8 bytes/word. I don't know why this is the case.
 ; A02:       488B5001         MOV RDX, [RAX+1]    ; This becomes [RAX+41] if (aref a 1 0) is used.
                                                   ; Since FIXNUM is 1 word, the offset is inlined (1 * 5 * 8 bytes/word = 40).
-                                                  ; Additional 1 byte is presumably for skipping the widetag of simple-array.
+                                                  ; Additional 1 byte is presumably for skipping the LENGTH of VECTOR primitive type
+                                                  ; (== simple-array.)
 ; A06:       488BE5           MOV RSP, RBP
 ; A09:       F8               CLC
 ; A0A:       5D               POP RBP
