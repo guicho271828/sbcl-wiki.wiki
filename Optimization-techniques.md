@@ -1,6 +1,6 @@
 ## Use inlined functions instead of macros
 
-**Whenever** you think you want to use macros/compiler-macros just for inlining purpose, you should use a regular function with `(declaim (inline ...))`.
+**Whenever** you think you want to use macros just for inlining purpose, you should use a regular function with `(declaim (inline ...))`. Use compiler-macros if it doesn't work, and only in the case even compiler-macros has failed should you use macros.
 
 On SBCL, inlining is equivalent to treating functions as a macro. The Python compiler performs all of constant propagation, type propagation and dead-code elimination on the code inside the inlined function.
 
