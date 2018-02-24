@@ -64,6 +64,8 @@ In `early-objdef.lisp`.
 In `early-objdef.lisp`:
 
 ```lisp
+                                          ; +unicode -unicode
+;;                           Word bits    ;  32 | 64  32 | 64
 bignum-widetag                            ;  0A   11  0A   11
 ratio-widetag                             ;  0E   15  0E   15
 single-float-widetag                      ;  12   19  12   19
@@ -176,7 +178,7 @@ Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI 
 
 ## Array-header : Other details on arrays
 
-* Some arrays have array headers. An array header is an 8-words object (defined in `compiler/generic/objdef.lisp`, viewable from `SB-VM:*PRIMITIVE-OBJECTS*`) that holds the information about the fill-pointers, dimensions, adjustability and displacement.
+* Some arrays have array headers. An array header is an 8-byte object (defined in `compiler/generic/objdef.lisp`, viewable from `SB-VM:*PRIMITIVE-OBJECTS*`) that holds the information about the fill-pointers, dimensions, adjustability and displacement.
 * An array header exists in multi-dimensional arrays (including the simple ones) and complex arrays.
 Complex arrays, i.e. non-simple arrays, are arrays with either fill-pointers, adjustable, or displacement specified.
 * *In the slowest path*, every access to the actual content of the array requires additional overhead of accessing the array header. However, when the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`. Even if that fails, it seems to do some inline optimization through deftransform.
