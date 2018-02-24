@@ -191,7 +191,7 @@ This simple-array is accessible through a function `sb-kernel:%array-data`, whic
 * Similarly, there is an optimized accessor for each SAET such as `(optimized-vector-ref ...` 
 
 * For generic arrays and arrays whose SAET element size > 1 byte, the layout should be intuitive, and I believe SBCL is implementing it the sane way. See Example 1.
-* However, it is not clear whether `(aref a 1 0)` is word/byte aligned for arrays with smaller SAET, such as `(simple-array (unsigned-byte 4) (5 5))`. 
+* However, it is not clear whether `(aref a 1 0)` is word/byte aligned for arrays with smaller SAET, such as `(simple-array (unsigned-byte 4) (2 17))`.  See Example 2.
 
 Example1:
 ```lisp
