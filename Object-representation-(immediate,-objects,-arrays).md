@@ -173,3 +173,210 @@ but it is directly related to the type upgrading rule in ANSI spec.
 
 In a nutshell, type upgrading requires that, if you have two types that has a common supertype and implement specialized arrays for those two types, then you also have to implement specialized arrays for the **most common** supertype of the two types.
 Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI requires you to also implement SAET for `(unsigned-byte 7)` which is the most common supertype of both. Same weird things happen to `simple-array-nil` which can store nothing.
+
+## Array-header : Other details on arrays
+
+* Some arrays have array headers. An array header is an 8-words object (defined in `compiler/generic/objdef.lisp`, viewable from `SB-VM:*PRIMITIVE-OBJECTS*`) that holds the information about the fill-pointers, dimensions, adjustability and displacement.
+* An array header exists in multi-dimensional arrays (including the simple ones) and complex arrays.
+Complex arrays, i.e. non-simple arrays, are arrays with either fill-pointers, adjustable, or displacement specified.
+* *In the slowest path*, every access to the actual content of the array requires additional overhead of accessing the array header. However, when the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`. Even if that fails, it seems to do some inline optimization through deftransform.
+* There are many deftransforms in `array-tran.lisp`. This file also contains deftransforms for specialized accessors such as `bit, sbit, char, schar`. These specialized accessors are just regular `aref` with some additional type checking.
+
+* The actual contents of an array `a` with a header is stored in a `simple-array` often called as `data-vector` or `data-array`.
+This simple-array is accessible through a function `sb-kernel:%array-data`, which is compiled in a extremely complex way through `%def-reffer` in `fun-info-funs.lisp`. This is an example of `defoptimizer` without `kind` argument.
+* Since a target array of a displaced array can further refer to another array, in order to obtain the data array you may have to call `%array-data` several times until `sb-kernel:array-header-p` returns nil.
+
+* Similarly, there is an optimized accessor for each SAET such as `(optimized-vector-ref ...` 
+
+* For generic arrays and arrays whose SAET element size > 1 byte, the layout should be intuitive, and I believe SBCL is implementing it the sane way. See Example 1.
+* However, it is not clear whether `(aref a 1 0)` is word/byte aligned for arrays with smaller SAET, such as `(simple-array (unsigned-byte 4) (5 5))`. 
+
+Example1:
+```lisp
+(defun fn2 (a)
+  (declare ((simple-array fixnum (5 5)) a))
+  (print :a)
+  (aref a 0 0))
+
+; disassembly for FN2
+; Size: 57 bytes. Origin: #x1005F1A9D5
+; 9D5:       498B4C2460       MOV RCX, [R12+96]               ; no-arg-parsing entry point
+                                                              ; thread.binding-stack-pointer
+; 9DA:       48894DF8         MOV [RBP-8], RCX
+; 9DE:       4883EC10         SUB RSP, 16
+; 9E2:       BA6FD63A20       MOV EDX, #x203AD66F             ; :A
+; 9E7:       B902000000       MOV ECX, 2
+; 9EC:       48892C24         MOV [RSP], RBP
+; 9F0:       488BEC           MOV RBP, RSP
+; 9F3:       B858423620       MOV EAX, #x20364258             ; #<FDEFN PRINT>
+; 9F8:       FFD0             CALL RAX
+; 9FA:       488B75F0         MOV RSI, [RBP-16]   ; [RBP-16] is accessing the first argument. The second argument is in [RBP-24] and so on.
+                                                  ; You can tell this from adding another argument before A.
+                                                  ; Also cf. http://www.sbcl.org/sbcl-internals/Full-Calls.html
+; 9FE:       488B4611         MOV RAX, [RSI+17]   ; I guessed this is for accessing the data-array of A,
+                                                  ; but the offset for DATA slot for array primitive object is 4 (See Code 3),
+                                                  ; which is not 32 = 4*8 bytes/word. I don't know why this is the case.
+; A02:       488B5001         MOV RDX, [RAX+1]    ; This becomes [RAX+41] if (aref a 1 0) is used.
+                                                  ; Since FIXNUM is 1 word, the offset is inlined (1 * 5 * 8 bytes/word = 40).
+                                                  ; Additional 1 byte is presumably for skipping the widetag of simple-array.
+; A06:       488BE5           MOV RSP, RBP
+; A09:       F8               CLC
+; A0A:       5D               POP RBP
+; A0B:       C3               RET
+; A0C:       CC10             BREAK 16                        ; Invalid argument count trap
+```
+
+Example 2
+```lisp
+(defun fn2 (a)
+           (declare ((simple-array (unsigned-byte 4) (2 17)) a))
+           (print (aref a 0 0))
+           (print (aref a 0 1))
+           (print (aref a 0 16))
+           (print (aref a 1 0)))
+
+disassembly for FN2
+Size: 179 bytes. Origin: #x1005F1B442
+42:       498B4C2460       MOV RCX, [R12+96]                ; no-arg-parsing entry point
+                                                            ; thread.binding-stack-pointer
+47:       48894DF8         MOV [RBP-8], RCX
+4B:       488B45F0         MOV RAX, [RBP-16]       ; first argument.                                            
+4F:       488B4011         MOV RAX, [RAX+17]       ; hmm...                                                     
+53:       488B5001         MOV RDX, [RAX+1]        ; (aref a 0 0)                                               
+57:       4883E20F         AND RDX, 15             ; must remove the higher 60 bits by 0x0004 (000....001111).
+                                                   ; note that MOV loads 1 word (8 bytes, 64 bits = 16 x 4 bit cell).
+5B:       48D1E2           SHL RDX, 1              ; converting (unsigned-byte 4) to a fixnum.
+5E:       4883EC10         SUB RSP, 16
+62:       B902000000       MOV ECX, 2
+67:       48892C24         MOV [RSP], RBP
+6B:       488BEC           MOV RBP, RSP
+6E:       B858423620       MOV EAX, #x20364258              ; #<FDEFN PRINT>
+73:       FFD0             CALL RAX
+75:       488B45F0         MOV RAX, [RBP-16]
+79:       488B4011         MOV RAX, [RAX+17]       ;                                                         
+7D:       488B5001         MOV RDX, [RAX+1]        ; (aref a 0 1) is in the first byte of the array.
+81:       48C1EA04         SHR RDX, 4              ; shifting 4 bits to the right, removing the lower 4 bits.
+85:       4883E20F         AND RDX, 15             ; must remove the higher bits, again.
+89:       48D1E2           SHL RDX, 1
+8C:       4883EC10         SUB RSP, 16
+90:       B902000000       MOV ECX, 2
+95:       48892C24         MOV [RSP], RBP
+99:       488BEC           MOV RBP, RSP
+9C:       B858423620       MOV EAX, #x20364258              ; #<FDEFN PRINT>
+A1:       FFD0             CALL RAX
+A3:       488B45F0         MOV RAX, [RBP-16]
+A7:       488B4011         MOV RAX, [RAX+17]       ; (aref a 0 0) .. (aref a 0 15) fits in the first 8 bytes.
+AB:       488B5009         MOV RDX, [RAX+9]        ; (aref a 0 16). This is the first 4 bit of 9th byte.
+AF:       4883E20F         AND RDX, 15             ; again, removing the higher bits.
+B3:       48D1E2           SHL RDX, 1
+B6:       4883EC10         SUB RSP, 16
+BA:       B902000000       MOV ECX, 2
+BF:       48892C24         MOV [RSP], RBP
+C3:       488BEC           MOV RBP, RSP
+C6:       B858423620       MOV EAX, #x20364258              ; #<FDEFN PRINT>
+CB:       FFD0             CALL RAX
+CD:       488B45F0         MOV RAX, [RBP-16]
+D1:       488B4011         MOV RAX, [RAX+17]
+D5:       488B5009         MOV RDX, [RAX+9]        ; (aref a 1 0). Whoa! not [RAX+10], but a combination of
+D9:       48C1EA04         SHR RDX, 4              ; [RAX+9] + shift-by-4. This means that the smaller SAETs are
+DD:       4883E20F         AND RDX, 15             ; packed and treated as a simple raw-major-array like
+E1:       48D1E2           SHL RDX, 1              ; simple-array-unsigned-byte-4.
+E4:       B902000000       MOV ECX, 2
+E9:       FF7508           PUSH QWORD PTR [RBP+8]
+EC:       B858423620       MOV EAX, #x20364258              ; #<FDEFN PRINT>
+F1:       FFE0             JMP RAX
+F3:       CC10             BREAK 16                         ; Invalid argument count trap
+
+```
+
+
+Code 3
+```lisp
+;; If you look at *primitive-objects* , the element corresponding array says the offset for DATA is 4.
+#S(PRIMITIVE-OBJECT
+             :NAME ARRAY
+             :WIDETAG T
+             :LOWTAG OTHER-POINTER-LOWTAG
+             :OPTIONS NIL
+             :SLOTS (#S(PRIM-OBJECT-SLOT
+                        :NAME FILL-POINTER
+                        :REST-P NIL
+                        :OFFSET 1
+                        :OPTIONS (:TYPE INDEX :REF-TRANS
+                                  %ARRAY-FILL-POINTER :REF-KNOWN
+                                  #12=(FLUSHABLE FOLDABLE) :SET-TRANS
+                                  (SETF %ARRAY-FILL-POINTER) :SET-KNOWN
+                                  NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME FILL-POINTER-P
+                        :REST-P NIL
+                        :OFFSET 2
+                        :OPTIONS (:TYPE (MEMBER T NIL) :REF-TRANS
+                                  %ARRAY-FILL-POINTER-P :REF-KNOWN #12#
+                                  :SET-TRANS
+                                  (SETF %ARRAY-FILL-POINTER-P)
+                                  :SET-KNOWN NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME ELEMENTS
+                        :REST-P NIL
+                        :OFFSET 3
+                        :OPTIONS (:TYPE INDEX :REF-TRANS
+                                  %ARRAY-AVAILABLE-ELEMENTS :REF-KNOWN
+                                  #12# :SET-TRANS
+                                  (SETF %ARRAY-AVAILABLE-ELEMENTS)
+                                  :SET-KNOWN NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME DATA
+                        :REST-P NIL
+                        :OFFSET 4
+                        :OPTIONS (:TYPE ARRAY :REF-TRANS %ARRAY-DATA
+                                  :REF-KNOWN #12# :SET-TRANS
+                                  (SETF %ARRAY-DATA) :SET-KNOWN NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME DISPLACEMENT
+                        :REST-P NIL
+                        :OFFSET 5
+                        :OPTIONS (:TYPE INDEX :REF-TRANS
+                                  %ARRAY-DISPLACEMENT :REF-KNOWN #12#
+                                  :SET-TRANS (SETF %ARRAY-DISPLACEMENT)
+                                  :SET-KNOWN NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME DISPLACED-P
+                        :REST-P NIL
+                        :OFFSET 6
+                        :OPTIONS (:TYPE T :REF-TRANS %ARRAY-DISPLACED-P
+                                  :REF-KNOWN #12# :SET-TRANS
+                                  (SETF %ARRAY-DISPLACED-P) :SET-KNOWN
+                                  NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME DISPLACED-FROM
+                        :REST-P NIL
+                        :OFFSET 7
+                        :OPTIONS (:TYPE LIST :REF-TRANS
+                                  %ARRAY-DISPLACED-FROM :REF-KNOWN #8#
+                                  :SET-TRANS
+                                  (SETF %ARRAY-DISPLACED-FROM)
+                                  :SET-KNOWN NIL)
+                        :SPECIAL NIL)
+                     #S(PRIM-OBJECT-SLOT
+                        :NAME DIMENSIONS
+                        :REST-P T
+                        :OFFSET 8
+                        :OPTIONS NIL
+                        :SPECIAL NIL))
+             :SIZE 8
+             :VARIABLE-LENGTH-P T)
+
+(defun fn2 (b a)
+   (declare ((simple-array fixnum (5 5)) a) (fixnum b))
+   (print :a)
+   (print b)
+   (aref a 1 0))
+
+```
