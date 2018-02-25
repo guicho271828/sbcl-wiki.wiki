@@ -224,7 +224,7 @@ Example1:
                                                   ; You can tell this from adding another argument before A.
                                                   ; Also cf. http://www.sbcl.org/sbcl-internals/Full-Calls.html
 ; 9FE:       488B4611         MOV RAX, [RSI+17]   ; I guessed this is for accessing the data-array of A,
-                                                  ; but the offset for DATA slot for array primitive object is 4 (See Code 3),
+                                                  ; but the offset for DATA slot for array primitive object is 4 (See Example 3),
                                                   ; which is not 32 = 4*8 bytes/word. I don't know why this is the case.
 ; A02:       488B5001         MOV RDX, [RAX+1]    ; This becomes [RAX+41] if (aref a 1 0) is used.
                                                   ; Since FIXNUM is 1 word, the offset is inlined (1 * 5 * 8 bytes/word = 40).
@@ -301,7 +301,7 @@ F3:       CC10             BREAK 16                         ; Invalid argument c
 ```
 
 
-Code 3
+Example 3
 ```lisp
 ;; If you look at *primitive-objects* , the element corresponding array says the offset for DATA is 4.
 #S(PRIMITIVE-OBJECT
@@ -383,11 +383,78 @@ Code 3
                         :SPECIAL NIL))
              :SIZE 8
              :VARIABLE-LENGTH-P T)
-
-(defun fn2 (b a)
-   (declare ((simple-array fixnum (5 5)) a) (fixnum b))
-   (print :a)
-   (print b)
-   (aref a 1 0))
-
 ```
+
+Example 4:
+
+```lisp
+(defun fn (a)
+   (declare ((simple-array fixnum (5 5)) a))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   (print (aref a 1 0))
+   0)
+
+(defun fn2 (a)
+  (declare ((simple-array fixnum (5 5)) a))
+  (let ((data (sb-kernel:%array-data a)))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    (print (aref data 5))
+    0))
+
+disassembly for FN
+Size: 283 bytes. Origin: #x227BA612
+612:       498B4C2460       MOV RCX, [R12+96]               ; no-arg-parsing entry point
+                                                            ; thread.binding-stack-pointer
+617:       48894DF8         MOV [RBP-8], RCX
+61B:       488B45F0         MOV RAX, [RBP-16]
+61F:       488B4011         MOV RAX, [RAX+17]    ; <<-------- indirection through array-header
+623:       488B5029         MOV RDX, [RAX+41]
+627:       4883EC10         SUB RSP, 16
+62B:       B902000000       MOV ECX, 2
+630:       48892C24         MOV [RSP], RBP
+634:       488BEC           MOV RBP, RSP
+637:       E81C9CBAFD       CALL #x20364258                 ; #<FDEFN PRINT>
+63C:       488B45F0         MOV RAX, [RBP-16]
+640:       488B4011         MOV RAX, [RAX+17]    ; <<-------- indirection through array-header
+644:       488B5029         MOV RDX, [RAX+41]
+648:       4883EC10         SUB RSP, 16
+64C:       B902000000       MOV ECX, 2
+651:       48892C24         MOV [RSP], RBP
+655:       488BEC           MOV RBP, RSP
+658:       E8FB9BBAFD       CALL #x20364258                 ; #<FDEFN PRINT>
+
+disassembly for FN2
+Size: 263 bytes. Origin: #x22AFB5F2
+5F2:       498B4C2460       MOV RCX, [R12+96]               ; no-arg-parsing entry point
+                                                            ; thread.binding-stack-pointer
+5F7:       48894DF8         MOV [RBP-8], RCX
+5FB:       488B45F0         MOV RAX, [RBP-16]    ; <<--- indirection is done only once
+5FF:       488B4011         MOV RAX, [RAX+17]   
+603:       488945E8         MOV [RBP-24], RAX    ; simple-array is stored in stack
+607:       488B45E8         MOV RAX, [RBP-24]    ; uses the stored value
+60B:       488B5029         MOV RDX, [RAX+41]
+60F:       4883EC10         SUB RSP, 16
+613:       B902000000       MOV ECX, 2
+618:       48892C24         MOV [RSP], RBP
+61C:       488BEC           MOV RBP, RSP
+61F:       E8348C86FD       CALL #x20364258                 ; #<FDEFN PRINT>
+624:       488B45E8         MOV RAX, [RBP-24]    ; reuses the stored value, no indirection
+628:       488B5029         MOV RDX, [RAX+41]
+62C:       4883EC10         SUB RSP, 16
+630:       B902000000       MOV ECX, 2
+635:       48892C24         MOV [RSP], RBP
+639:       488BEC           MOV RBP, RSP
+63C:       E8178C86FD       CALL #x20364258                 ; #<FDEFN PRINT>
+...
