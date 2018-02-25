@@ -182,15 +182,15 @@ Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI 
 * An array header exists in multi-dimensional arrays (including the simple ones) and complex arrays.
 Complex arrays, i.e. non-simple arrays, are arrays with either fill-pointers, adjustable, or displacement specified.
 * Every access to the actual content of the array requires additional indirection through he array header.
-* When the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`, but the indirection through the header still exists. Even if that fails, it seems to do some inline optimization through deftransform.
 * There are many deftransforms in `array-tran.lisp`. This file also contains deftransforms for specialized accessors such as `bit, sbit, char, schar`. These specialized accessors are just regular `aref` with some additional type checking.
 
 ## data array : Other details on arrays
 
 * The actual contents of an array `a` with a header is stored in a `simple-array` often called as `data-vector` or `data-array`.
 This simple-array is accessible through a function `sb-kernel:%array-data`, which is compiled in a extremely complex way through `%def-reffer` in `fun-info-funs.lisp`. This is an example of `defoptimizer` without `kind` argument.
+* When the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`, but the indirection through the header still exists. Address computation inside the data array of a multi-dimensional array is in the best case fully optimized into constants.
 * Using %array-data is important when you truly want the performance. There are several use cases:
-  * `(let ((data (%array-data a))) ...)` would suppress the additional indirection through array-header by keeping the address in a register, guaranteeing that the indirection is required only once. The downside of this is that you have to perform the index computation by yourself. However, this is not too difficult because `(array-dimension ...)` may be constant folded.
+  * `(let ((data (%array-data a))) ...)` would suppress the indirection through array-header on each access, by keeping the address of data-array in a register, guaranteeing that the indirection is required only once. The downside of this is that you have to perform the index computation by yourself. However, this is not too difficult because `(array-dimension ...)` may be constant folded. See Example 4.
   * Treating a multidimensional array as a simple-array makes it easier to scan through the array, even more so if you use [sequence functions](http://www.lispworks.com/documentation/lw51/CLHS/Body/c_sequen.htm) like `replace`, `fill`, `count`, `find` etc. This also has a performance benefit, since bit-vectors and less-than-byte SAET'ed-arrays have specialized, word-wise iterated versions of these functions.
 * Since a target array of a displaced array can further refer to another array, in order to obtain the data array you may have to call `%array-data` several times until `sb-kernel:array-header-p` returns nil.
 
