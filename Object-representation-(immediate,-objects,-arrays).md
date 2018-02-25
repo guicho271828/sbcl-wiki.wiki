@@ -201,7 +201,8 @@ This simple-array is accessible through a function `sb-kernel:%array-data`, whic
 * For generic arrays and arrays whose SAET element size > 1 byte, the layout should be intuitive, and I believe SBCL is implementing it the sane way. See Example 1.
 * However, it is not clear whether `(aref a 1 0)` is word/byte aligned for arrays with smaller SAET, such as `(simple-array (unsigned-byte 4) (2 17))`.  See Example 2.
 
-Example1:
+## Example 1 : layout of multi-dimensional arrays with FIXNUM
+
 ```lisp
 (defun fn2 (a)
   (declare ((simple-array fixnum (5 5)) a))
@@ -237,7 +238,8 @@ Example1:
 ; A0C:       CC10             BREAK 16                        ; Invalid argument count trap
 ```
 
-Example 2
+## Example 2 : layout of multi-dimensional arrays with less-than-word SAET
+
 ```lisp
 (defun fn2 (a)
            (declare ((simple-array (unsigned-byte 4) (2 17)) a))
@@ -301,7 +303,7 @@ F3:       CC10             BREAK 16                         ; Invalid argument c
 ```
 
 
-Example 3
+## Example 3 : content of `*primitive-objects*`
 ```lisp
 ;; If you look at *primitive-objects* , the element corresponding array says the offset for DATA is 4.
 #S(PRIMITIVE-OBJECT
@@ -385,7 +387,7 @@ Example 3
              :VARIABLE-LENGTH-P T)
 ```
 
-Example 4:
+## Example 4: Reducing the indirection through array-header
 
 ```lisp
 (defun fn (a)
