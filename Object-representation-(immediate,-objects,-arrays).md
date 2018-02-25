@@ -440,10 +440,10 @@ Size: 263 bytes. Origin: #x22AFB5F2
 5F2:       498B4C2460       MOV RCX, [R12+96]               ; no-arg-parsing entry point
                                                             ; thread.binding-stack-pointer
 5F7:       48894DF8         MOV [RBP-8], RCX
-5FB:       488B45F0         MOV RAX, [RBP-16]    ; <<--- indirection is done only once
-5FF:       488B4011         MOV RAX, [RAX+17]   
-603:       488945E8         MOV [RBP-24], RAX    ; simple-array is stored in stack
-607:       488B45E8         MOV RAX, [RBP-24]    ; uses the stored value
+5FB:       488B45F0         MOV RAX, [RBP-16]
+5FF:       488B4011         MOV RAX, [RAX+17]    ; <<--- indirection is done only once   
+603:       488945E8         MOV [RBP-24], RAX    ; <<--- simple-array is stored in stack
+607:       488B45E8         MOV RAX, [RBP-24]    ; <<--- uses the stored value
 60B:       488B5029         MOV RDX, [RAX+41]
 60F:       4883EC10         SUB RSP, 16
 613:       B902000000       MOV ECX, 2
