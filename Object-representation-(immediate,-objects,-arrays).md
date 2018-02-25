@@ -182,7 +182,7 @@ Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI 
 * An array header exists in multi-dimensional arrays (including the simple ones) and complex arrays.
 Complex arrays, i.e. non-simple arrays, are arrays with either fill-pointers, adjustable, or displacement specified.
 * Every access to the actual content of the array requires additional indirection through he array header.
-* When the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`. Even if that fails, it seems to do some inline optimization through deftransform.
+* When the size of multi-dimensional arrays are known at compile time, calls to `aref` seems to be compiled into `row-major-aref`, but the indirection through the header still exists. Even if that fails, it seems to do some inline optimization through deftransform.
 * There are many deftransforms in `array-tran.lisp`. This file also contains deftransforms for specialized accessors such as `bit, sbit, char, schar`. These specialized accessors are just regular `aref` with some additional type checking.
 
 ## data array : Other details on arrays
