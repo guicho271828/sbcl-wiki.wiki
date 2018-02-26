@@ -5,15 +5,17 @@ Still lots of speculations here. Also, I only talk about 64 bit systems.
 Lisp objects have tag bits for denoting its own type, otherwise you do not know what kind of object a particular 64bit region has.
 (the same 64bit data in a particular address may be an integer, a pointer or a double-float.)
 
-Fixnums, for example, can hold only 62 bits on x64, thus `most-positive-fixnum` is 2^62-1 (1 bit for the sign).
+Fixnums, for example, can hold only 30? bits on x86, 63 bits on x64, thus `most-positive-fixnum` is 2^62-1 (1 bit for the sign).
 
 Floats should generally be treated as a boxed object when it is passed across function boundaries.
 This is because e.g. double-float needs full 64 bits to maintain the accuracy, and there is no space to hold the tags.
 There are many exceptions to this, though: This excludes `labels`,`flet`, inlined functions, or some deftransformed functions.
 Functions declared to return a specific subtype of float also seems to be able to return immediate floats (the caller may box it, though).
 
-The tag usually consumes 3 bits, with exception of fixnums where 1 bit of data is intruding into the tag.
+The tag usually consumes 3 bits on x86, 2 bits on x64, with exception of fixnums where 1 bit of data is intruding into the tag.
 This tag is called the lowtag because it uses the lower bits of a word.
+
+TODO: figures containing the bitwise layouts of all primitive objects.
 
 Widetags are for some types that require much more information, such as arrays.
 
