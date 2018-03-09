@@ -8,6 +8,7 @@ Useful resources:
 + [[Object representation (immediate, objects, arrays)]]
 + [[VOP Example: equivalent of C's ＜＜ operator]]
 + [[VOP Example: SSE-ADD]]
++ [[VOP Example: NOP for debugging the disassembly]]
 
 cf.
 
