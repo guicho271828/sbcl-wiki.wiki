@@ -79,7 +79,7 @@ Unless the form is copied around by macros, one NOP exactly represent one NOP th
 This small function takes no argument, thus does not affect the register allocation.
 Also, being small, it is less likely to cause the code layout to be magically altered by ir2 compiler.
 
-```
+```lisp
 (in-package :nop)
 
 (sb-c:defknown nop () null (sb-c::always-translatable) ; see function attribute section in [1]
@@ -101,8 +101,8 @@ Also, being small, it is less likely to cause the code layout to be magically al
   (nop)
   (fill a 3 :start 3))
 ```
-[1] https://github.com/guicho271828/sbcl-wiki/wiki/function-attributes
-[2] https://github.com/guicho271828/sbcl-wiki/wiki/Irritating-shorthands#ptype--primitive-types
++ [1] https://github.com/guicho271828/sbcl-wiki/wiki/function-attributes
++ [2] https://github.com/guicho271828/sbcl-wiki/wiki/Irritating-shorthands#ptype--primitive-types
 
 
 ```diff
