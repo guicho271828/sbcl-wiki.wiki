@@ -5,7 +5,7 @@ Useful resources:
 + [[IR1 optimization macros]]
 + [[Irritating shorthands]]
 + [[compilation phases]]
-+ [[Object representation (immediate, objects, arrays)]]
++ [[Object representation (lowtags, widetags, memory consumption, arrays)]]
 + [[VOP Example: equivalent of C's ＜＜ operator]]
 + [[VOP Example: SSE-ADD]]
 + [[VOP Example: NOP for debugging the disassembly]]
