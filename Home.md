@@ -18,6 +18,7 @@ cf.
   * https://www.pvk.ca/Blog/2014/08/16/how-to-define-new-intrinsics-in-sbcl/ 
   * https://pvk.ca/Blog/Lisp/hacking_SSE_intrinsics-part_1.html
   * https://www.pvk.ca/Blog/2013/06/05/fresh-in-sbcl-1-dot-1-8-sse-intrinsics/
+  * https://www.pvk.ca/Blog/2013/04/13/starting-to-hack-on-sbcl/
 * http://keens.github.io/blog/2014/12/02/vopdeyou-bu/ --- example of adding SSE-ADD VOP (jp)
 * from CMUCL
   * [The Python Compiler for CMU Common Lisp](http://www.cs.cmu.edu/~ram/pub/lfp.ps) --- older, 12 page paper.
