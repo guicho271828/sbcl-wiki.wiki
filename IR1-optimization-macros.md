@@ -87,7 +87,7 @@ Example: constant folding `coerce`.
 This is essentially the same as compiler macros. It does not investigate the arguments and unconditionally expands a function call into another form. Expander functions are stored in `(info :function :source-transform)`.
 
 While a compiler-macro must deal with being invoked when its
-whole form matches (FUNCALL <f> ...) so that it must skip over <f> to find
+whole form matches `(FUNCALL <f> ...)` so that it must skip over `<f>` to find
 the arguments, a source-transform need not worry about that situation.
 
 Original documentation [[here|define-source-transform]].
