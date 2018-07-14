@@ -202,6 +202,7 @@ This simple-array is accessible through a function `sb-kernel:%array-data`, whic
 
 * For generic arrays and arrays whose SAET element size > 1 byte, the layout should be intuitive, and I believe SBCL is implementing it the sane way. See Example 1.
 * However, it is not clear whether `(aref a 1 0)` is word/byte aligned for arrays with smaller SAET, such as `(simple-array (unsigned-byte 4) (2 17))`.  See Example 2.
+  * Tl;dr; `(aref a 1 0)` is right after `(aref a 0 16)`, not word/byte aligned.
 
 ## Example 1 : layout of multi-dimensional arrays with FIXNUM
 
