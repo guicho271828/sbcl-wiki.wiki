@@ -24,6 +24,7 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 + SCS : storage classes - will likely be a list of SCs (in compiler IR2)
 + TN :  temporary name (in compiler IR2)
 + TNS: temporary names - will likely be a list of TNs (in compiler IR2)
++ TRAMP: trampoline
 + VAR : variable (in the lisp entity "noun" sense, not in the adjectival sense)
 + XC : Cross Compilation
 + XEP : external entry point
