@@ -1,4 +1,4 @@
-`type-class.lisp`
+`src/code/type-class.lisp`
 
 ```lisp
 ;;;; This file contains the definition of the CTYPE (Compiler TYPE)
