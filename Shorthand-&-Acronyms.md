@@ -335,3 +335,17 @@ dfo-as-needed calls find-dfo which:
     ;;; the entry points, since new ones may show up during the walk.
 
 May be related to ['The Python Compiler for CMU Common Lisp'](http://www.cs.cmu.edu/%7Eram/pub/lfp.ps)s 'Find components'
+
+## FOP
+
+`fop-compilation` seems to be related to the bytecode-interpreter
+
+Assuming that after seeing [this..](https://www.reddit.com/r/lisp/comments/btwt78/sbcl_153_released/epahg68?utm_source=share&utm_medium=web2x):
+```
+stassats
+
+    What is done with, for example, a defvar if it is not compiled?
+
+It's byte-code interpreted. Setting a variable (which is a single function call) doesn't really need to be compiled.
+```
+.. [https://github.com/sbcl/sbcl/commit/e7549c3ac1008eead29292a26b5a184200e0769d](this) and [https://github.com/sbcl/sbcl/commit/4a0dbc3f65cc48e3dcfddb5ff06dad80cdc0d2fb](this)
