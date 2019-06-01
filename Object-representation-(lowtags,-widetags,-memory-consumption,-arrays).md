@@ -178,13 +178,18 @@ but it is directly related to the type upgrading rule in ANSI spec.
 In a nutshell, type upgrading requires that, if you have two types that has a common supertype and implement specialized arrays for those two types, then you also have to implement specialized arrays for the **most common** supertype of the two types.
 Now, if you implement SAETs for `(signed-byte 8)` and `(unsigned-byte 8)`, ANSI requires you to also implement SAET for `(unsigned-byte 7)` which is the most common supertype of both. Same weird things happen to `simple-array-nil` which can store nothing.
 
-## Array-header : Other details on arrays
+## Complex Arrays and Array-headers : Other details on arrays
 
 * Some arrays have array headers. An array header is an 8-byte object (defined in `compiler/generic/objdef.lisp`, viewable from `SB-VM:*PRIMITIVE-OBJECTS*`) that holds the information about the fill-pointers, dimensions, adjustability and displacement.
-* An array header exists in multi-dimensional arrays (including the simple ones) and complex arrays.
-Complex arrays, i.e. non-simple arrays, are arrays with either fill-pointers, adjustable, or displacement specified.
-* Every access to the actual content of the array requires additional indirection through he array header.
+* An array header exists in a multi-dimensional array (including the simple ones) and non-simple arrays.
+Non-simple arrays are arrays with either fill-pointers, adjustable, or displacement specified.
+Arrays with array headers are called complex arrays throughout the SBCL source code.
+**Note that this "complex" does not refer to the complex numbers.**
+* Every access to the actual content of the array requires additional indirection through the array header in order to access the underlying "data vector" (described in the next section), thus slow.
 * There are many deftransforms in `array-tran.lisp`. This file also contains deftransforms for specialized accessors such as `bit, sbit, char, schar`. These specialized accessors are just regular `aref` with some additional type checking.
+
+* Complex bit-vectors, complex base strings, complex character strings have its own widetag separate from its simple counterpart, simple-bit-vector/base-string/character-string. Other complex arrays do not have their own widetags for the element types, but there is a distinction between complex-vector-widetag and complex-array-widetag.
+* A convenient function =sb-kernel:array-underlying-widetag= can extract the widetag of the data array (see the next section) of the given array. This function avoids recursing through the array-headers for most specialized arrays by looking at the conversion table (=*specialized-array-element-type-properties*=) between the widetag for the complex specialized array and the widetag for the simple specialized array.
 
 ## data array : Other details on arrays
 
@@ -197,6 +202,8 @@ This simple-array is accessible through a function `sb-kernel:%array-data`, whic
 * Since a target array of a displaced array can further refer to another array, in order to obtain the data array you may have to call `%array-data` several times until `sb-kernel:array-header-p` returns nil.
 
 * Similarly, there is an optimized accessor for each SAET such as `(optimized-vector-ref ...` 
+
+* Internally, SBCL uses a lot of `with-array-data` macro that extracts the data array of a complex array, as well as computing the offset of the range.
 
 ## Layout of less-than-word SAET'ed multi-dimensional arrays
 
