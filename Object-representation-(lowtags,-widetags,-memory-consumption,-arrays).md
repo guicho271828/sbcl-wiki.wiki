@@ -188,8 +188,8 @@ Arrays with array headers are called complex arrays throughout the SBCL source c
 * Every access to the actual content of the array requires additional indirection through the array header in order to access the underlying "data vector" (described in the next section), thus slow.
 * There are many deftransforms in `array-tran.lisp`. This file also contains deftransforms for specialized accessors such as `bit, sbit, char, schar`. These specialized accessors are just regular `aref` with some additional type checking.
 
-* Complex bit-vectors, complex base strings, complex character strings have its own widetag separate from its simple counterpart, simple-bit-vector/base-string/character-string. Other complex arrays do not have their own widetags for the element types, but there is a distinction between complex-vector-widetag and complex-array-widetag.
-* A convenient function =sb-kernel:array-underlying-widetag= can extract the widetag of the data array (see the next section) of the given array. This function avoids recursing through the array-headers for most specialized arrays by looking at the conversion table (=*specialized-array-element-type-properties*=) between the widetag for the complex specialized array and the widetag for the simple specialized array.
+* Complex bit-vectors, complex base strings, complex character strings have their own widetags separate from their simple counterparts, simple-bit-vector/base-string/character-string. Other complex arrays do not have their own widetags for the element types, but there is a distinction between complex-vector-widetag and complex-array-widetag.
+* A convenient function `sb-kernel:array-underlying-widetag` can extract the widetag of the data array (see the next section) of the given array. This function avoids recursing through the array-headers for most specialized arrays by looking at the conversion table (`*specialized-array-element-type-properties*`) between the widetag for the complex specialized array and the widetag for the simple specialized array.
 
 ## data array : Other details on arrays
 
