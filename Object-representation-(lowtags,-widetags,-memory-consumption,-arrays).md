@@ -1,4 +1,4 @@
-Every lisp object in SBCL consume double-words, which is 16 bytes (128 bits) on a 64bit architecture and 8 bytes (64bits) on a 32bit architecture.
+Every lisp object in SBCL consume double-words, which is 16 bytes (128 bits) on a 64bit architecture.
 
 To tell the type of a lisp object, one has to first look at its 4 least significant bits.
 These bits are called a lowtag, a lightweight way to encode the type of the object.
