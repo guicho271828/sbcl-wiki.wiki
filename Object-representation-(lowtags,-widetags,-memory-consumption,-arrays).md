@@ -1,69 +1,56 @@
-Still lots of speculations here. Also, I only talk about 64 bit systems.
+Every lisp object in SBCL consume double-words, which is 16 bytes (128 bits) on a 64bit architecture and 8 bytes (64bits) on a 32bit architecture.
 
-## Overview
+To tell the type of a lisp object, one has to first look at its 4 least significant bits.
+These bits are called a lowtag, a lightweight way to encode the type of the object.
 
-Lisp objects have tag bits for denoting its own type, otherwise you do not know what kind of object a particular 64bit region has.
-(the same 64bit data in a particular address may be an integer, a pointer or a double-float.)
+The value of the lowtag is mapped to the type as defined in the `src/compiler/generic/early-objdef.lisp`:
 
-Fixnums, for example, can hold only 30? bits on x86, 63 bits on x64, thus `most-positive-fixnum` is 2^62-1 (1 bit for the sign).
+    even-fixnum-lowtag       --- 0000
+    other-immediate-0-lowtag --- 0001
+    pad0-lowtag              --- 0010
+    instance-pointer-lowtag  --- 0011
+    pad1-lowtag              --- 0100
+    other-immediate-1-lowtag --- 0101
+    pad2-lowtag              --- 0110
+    list-pointer-lowtag      --- 0111
+    odd-fixnum-lowtag        --- 1000
+    other-immediate-2-lowtag --- 1001
+    pad3-lowtag              --- 1010
+    fun-pointer-lowtag       --- 1011
+    pad4-lowtag              --- 1100
+    other-immediate-3-lowtag --- 1101
+    pad5-lowtag              --- 1110
+    other-pointer-lowtag     --- 1111
 
-Floats should generally be treated as a boxed object when it is passed across function boundaries.
-This is because e.g. double-float needs full 64 bits to maintain the accuracy, and there is no space to hold the tags.
-There are many exceptions to this, though: This excludes `labels`,`flet`, inlined functions, or some deftransformed functions.
-Functions declared to return a specific subtype of float also seems to be able to return immediate floats (the caller may box it, though).
+To decipher this a little bit, 
 
-The tag usually consumes 3 bits on x86, 2 bits on x64, with exception of fixnums where 1 bit of data is intruding into the tag.
-This tag is called the lowtag because it uses the lower bits of a word.
+    fixnum                   --- *000
+    other-immediate          --- **01
+    
+    instance-pointer-lowtag  --- 0011
+    list-pointer-lowtag      --- 0111
+    fun-pointer-lowtag       --- 1011
+    other-pointer-lowtag     --- 1111
 
-TODO: figures containing the bitwise layouts of all primitive objects.
+The remaining lowtags, marked as "pad", are not used.
 
-Widetags are for some types that require much more information, such as arrays.
-
-```lisp
-;;; the heap types, stored in 8 bits of the header of an object on the
-;;; heap, to identify the type of the heap object (which'll be at
-;;; least two machine words, often more)
-```
-
-As written above, also confirmed by the test using `(room)` and `(gc)`, each object requires at least two words (16bytes, 128bits).
-
-SBCL does not optimize the object size using the slot types. It follows a seemingly weird rule (I believe this has something to do with tags), but it is not packing multiple slots into a single word as you can do in C. BTW, [The Lost Art of C Structure Packing](http://www.catb.org/esr/structure-packing/) is an interesting read...
-
-```
-(defstruct ub4s-0)                                                               ; 16 bytes, 2 words
-(defstruct ub4s-1 (s1 0 :type (unsigned-byte 4)))                                ; 32 bytes, 4 words
-(defstruct ub4s-2 (s1 0 :type (unsigned-byte 4)) (s2 0 :type (unsigned-byte 4))) ; 32 bytes, 4 words
-(defstruct ub4s-3 (s1 0 :type (unsigned-byte 4)) .. (s3 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words
-(defstruct ub4s-4 (s1 0 :type (unsigned-byte 4)) .. (s4 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words
-```
-
-I used to think that widetags are stored in the unused 16 bits of a pointer, but it does not seem the case.
-For a context, x86_64 systems only uses 48 bit address space because there are no such physical memory hardware that requires 64 bits anyways. So the remaining 16 bits can store anything.
-
-## lowtags
-
-In `early-objdef.lisp`.
-
-    even-fixnum-lowtag
-    other-immediate-0-lowtag
-    pad0-lowtag
-    instance-pointer-lowtag
-    pad1-lowtag
-    other-immediate-1-lowtag
-    pad2-lowtag
-    list-pointer-lowtag
-    odd-fixnum-lowtag
-    other-immediate-2-lowtag
-    pad3-lowtag
-    fun-pointer-lowtag
-    pad4-lowtag
-    other-immediate-3-lowtag
-    pad5-lowtag
-    other-pointer-lowtag
+The meaning of each lowtag is as follows:
++ fixnum           --- self-explanatory.
++ list-pointer     --- a pointer to a list (either a cons or a null)
++ fun-pointer      --- a pointer to a function.
++ other-pointer    --- a pointer to an object that is not a list nor a function.
++ instance-pointer --- used for representing CLOS objects (structure objects, standard objects etc.).
++ other-immediate  --- Objects that are not instances, such as cons, symbols, ratio, bignum, arrays. These objects consume 6 more bits for typing.
 
 ## widetags
 
-In `early-objdef.lisp`:
+The type of the objects that have other-immediate lowtags can be detected by looking at the 8 least significant bits called widetags.
+Since widetags share the least significant bits with lowtags, all widetags finish with 0b01 on x86_64.
+(this is different on 32bit, where other-immediate is 0b10.)
+
+The remaining 56 bits (called headers) left of the first word can be used for arbitrary purposes.
+Each object has one more word (since every object has 2 words) too.
+For example, 32bit single-float can fit in this area.
 
 ```lisp
                                           ; +unicode -unicode
@@ -160,6 +147,27 @@ complex-bit-vector-widetag                ;  EA   F5  E2   ED
 complex-vector-widetag                    ;  EE   F9  E6   F1
 complex-array-widetag                     ;  F2   FD  EA   F5
 ```
+
+### structure
+
+A structure is internally a simple vector. `SB-KERNEL:%INSTANCE-LENGTH` gives the the number of words used in this vector.
+
+The "layout" of a structure-object is stored in a layout object, which is available from `sb-kernel::%instance-layout`. The layout contains a `bitmap` slot which is an integer (could be a bignum). Each bit in this integer represents whether the corresponding element in the vector is a normal lisp object or a "raw slot". "raw slots" can hold some immediate values without widetags and lowtags. For example, a slot with `single-float` type can be stored as a 32bit value instead of a usual double-word lisp object. The types available for "raw slots" are fixed and predefined in `!raw-slot-data-init`.
+
+The layout also holds the length of the simple vector (returned by `layout-length`), but this can be different from the number of words returned by `%instance-length`.
+`(%instance-ref instance i)` can return the i-th element of the vector (properly as a lisp value), while `(%raw-instance-ref/word instance index)` can return the i-th word of the vector as a 64 bit integer.
+
+Therefore, SBCL tries to optimize the object size using the slot types, but not as much as done in C, where multiple slots can be packed into a single word. BTW, [The Lost Art of C Structure Packing](http://www.catb.org/esr/structure-packing/) is an interesting read...
+
+```
+(defstruct ub4s-0)                                                               ; 16 bytes, 2 words --- for the instance itself
+(defstruct ub4s-1 (s1 0 :type (unsigned-byte 4)))                                ; 32 bytes, 4 words --- the first word of the first element of the vector (2 words) is used by s1, which has the "word" raw-slot.
+(defstruct ub4s-2 (s1 0 :type (unsigned-byte 4)) (s2 0 :type (unsigned-byte 4))) ; 32 bytes, 4 words --- the second word of the first element of the vector (2 words) is used by s2.
+(defstruct ub4s-3 (s1 0 :type (unsigned-byte 4)) .. (s3 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words. layout-length returns 2.
+(defstruct ub4s-4 (s1 0 :type (unsigned-byte 4)) .. (s4 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words
+```
+
+
 
 ## SAET : Specialized Array Element Type
 
