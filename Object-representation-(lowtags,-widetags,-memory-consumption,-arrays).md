@@ -150,7 +150,7 @@ complex-array-widetag                     ;  F2   FD  EA   F5
 
 ### structure
 
-A structure is internally a simple vector. `SB-KERNEL:%INSTANCE-LENGTH` gives the the number of words used in this vector.
+A structure is internally a simple vector. `SB-KERNEL:%INSTANCE-LENGTH` gives the the number of words used in this vector, which is stored in the header.
 
 The "layout" of a structure-object is stored in a layout object, which is available from `sb-kernel::%instance-layout`. The layout contains a `bitmap` slot which is an integer (could be a bignum). Each bit in this integer represents whether the corresponding element in the vector is a normal lisp object or a "raw slot". "raw slots" can hold some immediate values without widetags and lowtags. For example, a slot with `single-float` type can be stored as a 32bit value instead of a usual double-word lisp object. The types available for "raw slots" are fixed and predefined in `!raw-slot-data-init`.
 
