@@ -152,21 +152,14 @@ complex-array-widetag                     ;  F2   FD  EA   F5
 
 A structure is internally a simple vector. `SB-KERNEL:%INSTANCE-LENGTH` gives the the number of words used in this vector, which is stored in the header.
 
-The "layout" of a structure-object is stored in a layout object, which is available from `sb-kernel::%instance-layout`. The layout contains a `bitmap` slot which is an integer (could be a bignum). Each bit in this integer represents whether the corresponding element in the vector is a normal lisp object or a "raw slot". "raw slots" can hold some immediate values without widetags and lowtags. For example, a slot with `single-float` type can be stored as a 32bit value instead of a usual double-word lisp object. The types available for "raw slots" are fixed and predefined in `!raw-slot-data-init`.
+The "layout" of a structure-object is stored in a layout object, which is available from `sb-kernel::%instance-layout`. The layout contains a `bitmap` slot which is an integer (could be a bignum). Each bit in this integer represents whether the corresponding element in the vector is a normal lisp object or a "raw slot". "raw slots" can hold some immediate values, such as double-floats, without headers. The types available for "raw slots" are fixed and predefined in `!raw-slot-data-init`.
 
 The layout also holds the length of the simple vector (returned by `layout-length`), but this can be different from the number of words returned by `%instance-length`.
 `(%instance-ref instance i)` can return the i-th element of the vector (properly as a lisp value), while `(%raw-instance-ref/word instance index)` can return the i-th word of the vector as a 64 bit integer.
 
-Therefore, SBCL tries to optimize the object size using the slot types, but not as much as done in C, where multiple slots can be packed into a single word. BTW, [The Lost Art of C Structure Packing](http://www.catb.org/esr/structure-packing/) is an interesting read...
+SBCL tries to optimize the object size using these raw-slots, but it does not pack sub-word slots (e.g. two `single-float` slots on 64bit) into a single word.
 
-```
-(defstruct ub4s-0)                                                               ; 16 bytes, 2 words --- for the instance itself
-(defstruct ub4s-1 (s1 0 :type (unsigned-byte 4)))                                ; 32 bytes, 4 words --- the first word of the first element of the vector (2 words) is used by s1, which has the "word" raw-slot.
-(defstruct ub4s-2 (s1 0 :type (unsigned-byte 4)) (s2 0 :type (unsigned-byte 4))) ; 32 bytes, 4 words --- the second word of the first element of the vector (2 words) is used by s2.
-(defstruct ub4s-3 (s1 0 :type (unsigned-byte 4)) .. (s3 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words. layout-length returns 2.
-(defstruct ub4s-4 (s1 0 :type (unsigned-byte 4)) .. (s4 0 :type (unsigned-byte 4))) ; 48 bytes, 6 words
-```
-
+BTW, [The Lost Art of C Structure Packing](http://www.catb.org/esr/structure-packing/) is an interesting read.
 
 
 ## SAET : Specialized Array Element Type
