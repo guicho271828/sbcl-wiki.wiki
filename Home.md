@@ -22,8 +22,8 @@ cf.
 * http://keens.github.io/blog/2014/12/02/vopdeyou-bu/ --- example of adding SSE-ADD VOP (jp)
 * from CMUCL
   * [The Python Compiler for CMU Common Lisp](http://www.cs.cmu.edu/~ram/pub/lfp.ps) --- older, 12 page paper.
-  * [Internal design of CMU common Lisp on the IBM RT PC.](http://repository.cmu.edu/cgi/viewcontent.cgi?article=2652&context=compsci) --- old paper scan.
-  * [Internal of CMUCL](http://common-lisp.net/project/cmucl/doc/CMUCL-design.pdf) --- seems more up-to-date. 
+  * [Internal design of CMU common Lisp on the IBM RT PC.](https://kilthub.cmu.edu/articles/Internal_design_of_CMU_common_Lisp_on_the_IBM_RT_PC/6606587) --- old paper scan.
+  * [Internal of CMUCL](https://common-lisp.net/project/cmucl/downloads/doc/CMUCL-design.pdf) --- seems more up-to-date. 
 
 TODO:
 
