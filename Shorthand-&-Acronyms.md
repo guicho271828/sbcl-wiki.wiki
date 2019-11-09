@@ -6,6 +6,7 @@ Some abbreviations are noted in the [TLA file in the SBCL repository](https://gi
 + ARG : argument
 + DFO : Depth First Order
 + DX :  dynamic-extent
++ EA : effective address (structure)
 + FOP: fasl operation
 + FNDB: the compiler’s database (function database?)
 + FUN : function
