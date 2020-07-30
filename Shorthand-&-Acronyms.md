@@ -226,7 +226,7 @@ Some SCs:
     Word: any 32bit unboxed object on nstack.
     Double: any 64bit unboxed object on nstack.
 
-A new CS is defined with `SB-C:DEFINE-STORAGE-CLASS` (meta-vmdef.lisp).
+A new SC is defined with `SB-C:DEFINE-STORAGE-CLASS` (meta-vmdef.lisp).
 See [pkhuong's article](https://pvk.ca/Blog/Lisp/hacking_SSE_intrinsics-part_1.html) for example.
 The actual meta-data of storage bases are stored in `SB-C:*BACKEND-SCS*` in `backend.lisp`.
 
