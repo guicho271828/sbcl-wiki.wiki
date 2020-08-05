@@ -12,7 +12,7 @@ Useful resources:
 
 cf.
 
-* [SBCL: a Sanely-Bootstrappable Common Lisp](http://www.doc.gold.ac.uk/~mas01cr/papers/s32008/sbcl.pdf) --- SBCL cross-compilation mechanism
+* [SBCL: a Sanely-Bootstrappable Common Lisp](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.678.5402&rep=rep1&type=pdf) --- SBCL cross-compilation mechanism
 * http://www.sbcl.org/sbcl-internals/ --- not detailed enough
 * pkhuong articles
   * https://www.pvk.ca/Blog/2014/08/16/how-to-define-new-intrinsics-in-sbcl/ 
